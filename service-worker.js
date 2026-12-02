@@ -1,6 +1,6 @@
-const CACHE = 'conf-linkhub-v12';
+const CACHE = 'conf-linkhub-v13';
 const ASSETS = [
-  './', './index.html', './style.css?v=20261202', './experience.css?v=20261202',
+  './', './index.html', './style.css?v=20261202b', './experience.css?v=20261202',
   './script.js?v=20261202', './experience.js?v=20261202-jejumon', './install.js',
   './data/links.csv', './data/products.json', './assets/qr.svg',
   './assets/resource-ad.jpg', './assets/potion-coffee-poster.jpg',
