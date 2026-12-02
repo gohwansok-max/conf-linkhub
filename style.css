@@ -93,7 +93,7 @@ body.install-fallback::before{content:"";position:fixed;inset:0;z-index:9998;bac
 .section-title small{color:#a2917f;font-size:9px;font-weight:800;letter-spacing:1.1px}
 .load-error{margin:0 0 20px;padding:12px;border-radius:12px;background:#fbeee1;color:#a14a24;font-size:12px;text-align:center}
 
-/* 블랙프라이데이 프로모션 — 히어로 바로 아래, 다크 에스프레소 배경으로 시선 집중 */
+/* 기간한정 프로모션 — 히어로 바로 아래, 다크 에스프레소 배경으로 시선 집중 */
 .promo{position:relative;overflow:hidden;padding:16px 14px 15px;border-radius:20px;color:#fff8ee;background:linear-gradient(150deg,#241811 0%,#33231a 42%,#4a3225 78%,#5c3d2b 100%);box-shadow:0 16px 34px rgba(44,30,22,.3)}
 .promo:before{content:"";position:absolute;top:-110px;right:-70px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#e0532c33 0%,#e0532c00 70%)}
 .promo:after{content:"";position:absolute;left:-60px;bottom:-120px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#e2c6a11f 0%,#e2c6a100 72%)}
@@ -115,6 +115,7 @@ body.install-fallback::before{content:"";position:fixed;inset:0;z-index:9998;bac
 .promo-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:6px}
 .promo-price s{color:#b6a595;font-size:10px;font-weight:700}
 .promo-price strong{color:#d1441f;font-size:14.5px;font-weight:900;letter-spacing:-.6px}
+.promo-price em{color:#a2917f;font-size:9.5px;font-style:normal;font-weight:800;letter-spacing:-.3px}
 .promo-more{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:11px;padding:12px;border-radius:13px;color:var(--espresso);background:linear-gradient(140deg,#f2e0c7 0%,#e2c6a1 55%,#d9b382 100%);font-size:12px;font-weight:900;letter-spacing:-.4px;box-shadow:0 8px 20px rgba(0,0,0,.32);transition:transform .18s,box-shadow .18s}
 .promo-more span{font-size:14px;line-height:1}
 .promo-more:hover,.promo-more:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.42)}
@@ -237,7 +238,7 @@ footer{padding:4px 22px 27px;color:#a2917f;font-size:10px;line-height:1.6;text-a
 @media(min-width:601px){
   .promo{padding:18px 16px 16px}
   .promo-head h2{font-size:19px}
-  .promo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .promo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .promo-card{display:block;padding:0;overflow:hidden;border-radius:14px}
   .promo-media{border-radius:0;background:#f1e9dc}
   .promo-body{padding:9px 10px 11px}
@@ -246,6 +247,7 @@ footer{padding:4px 22px 27px;color:#a2917f;font-size:10px;line-height:1.6;text-a
   .promo-price{gap:5px;margin-top:5px}
   .promo-price s{font-size:9.5px}
   .promo-price strong{font-size:14px}
+  .promo-price em{font-size:9.5px}
 }
 @media(max-width:430px){
   .promo{padding:15px 12px 13px;border-radius:18px}

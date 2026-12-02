@@ -1,7 +1,9 @@
 /* 제품 경험만 담당한다. 기존 CSV 관리와 방문 알림은 script.js에 유지한다. */
 (function () {
   'use strict';
-  var promotionEnd = Date.parse('2026-12-01T00:00:00+09:00');
+  // 기간한정 특가는 재고 소진 시 종료된다. 확정된 행사 종료일이 공지되지 않아,
+  // 판매 가능한 마지막 날(가장 이른 소비기한 2027-02-13) 직전을 안전 종료 시점으로 둔다.
+  var promotionEnd = Date.parse('2027-02-13T00:00:00+09:00');
   function isPromotionActive(now) { return (now == null ? Date.now() : Number(now)) < promotionEnd; }
   window.ConfExperience = { isPromotionActive: isPromotionActive, promotionEnd: promotionEnd };
 
@@ -177,7 +179,7 @@
       else img.removeAttribute('src');
     });
     var subtitle = document.querySelector('.purchase .ic-smartstore + .txt em');
-    if (subtitle) subtitle.textContent = active ? '블랙프라이데이 특가전 · 11/30까지' : '코엔에프 공식 스마트스토어';
+    if (subtitle) subtitle.textContent = active ? '기간한정 특가 · 제주몬 10팩 4,900원' : '코엔에프 공식 스마트스토어';
   }
   // 탭을 열어 둔 채 종료 시각이 지나도 행사와 안내를 갱신한다.
   var remaining = promotionEnd - Date.now();
