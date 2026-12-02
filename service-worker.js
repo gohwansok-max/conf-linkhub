@@ -1,4 +1,4 @@
-const CACHE = 'conf-linkhub-v13';
+const CACHE = 'conf-linkhub-v14';
 const ASSETS = [
   './', './index.html', './style.css?v=20261202b', './experience.css?v=20261202',
   './script.js?v=20261202', './experience.js?v=20261202-jejumon', './install.js',
