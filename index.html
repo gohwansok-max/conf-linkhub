@@ -43,6 +43,29 @@
   </script>
   <link href="experience.css?v=20261202" rel="stylesheet"/>
   <link as="image" href="assets/resource-ad.jpg" rel="preload"/>
+  <style>
+   #music-videos .conf-mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+   #music-videos .conf-mv-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+   #music-videos .conf-mv-card:hover{border-color:#b48a64}
+   #music-videos .conf-mv-art{position:relative;isolation:isolate;aspect-ratio:4/3;background:var(--espresso);overflow:hidden}
+   #music-videos .conf-mv-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+   #music-videos .conf-mv-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#190d08a8,transparent 48%);pointer-events:none}
+   #music-videos .conf-mv-play{position:absolute;inset:50% auto auto 50%;z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border:1px solid #fff9;border-radius:50%;background:#28170eb8;color:#fff}
+   #music-videos .conf-mv-card:hover .conf-mv-play{background:var(--espresso)}
+   #music-videos .conf-mv-duration{position:absolute;right:8px;bottom:7px;z-index:1;padding:3px 6px;border-radius:5px;color:white;background:#21150fe8;font-size:11px;font-variant-numeric:tabular-nums}
+   #music-videos .conf-mv-name{display:grid;gap:4px;padding:11px 12px 13px;line-height:1.35}
+   #music-videos .conf-mv-name strong{font-size:14px;color:var(--roast);word-break:keep-all}
+   #music-videos .conf-mv-name small{font-size:11px;color:var(--cocoa)}
+   #music-videos .conf-mv-dialog{width:min(92vw,440px);max-height:94dvh;padding:12px;border:1px solid #765644;border-radius:18px;background:#2c1e16;color:#fff8ee}
+   #music-videos .conf-mv-dialog::backdrop{background:#1d140ed9}
+   #music-videos .conf-mv-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px}
+   #music-videos .conf-mv-dialog-head h3{margin:0 0 0 3px;font-size:15px}
+   #music-videos .conf-mv-close{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:50%;background:#533529;color:#fff;font-size:24px;cursor:pointer}
+   #music-videos .conf-mv-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+   #music-videos .conf-mv-player{display:block;width:100%;height:min(68dvh,650px);object-fit:contain;border-radius:9px;background:#140c08}
+   #music-videos .conf-mv-direct{display:inline-block;margin:8px 3px 1px;color:#f3dfc8;text-decoration:underline;font-size:12px}
+   @media(max-width:420px){#music-videos .conf-mv-grid{gap:9px}#music-videos .conf-mv-name{padding:9px 8px 11px}#music-videos .conf-mv-name strong{font-size:13px}#music-videos .conf-mv-play{width:36px;height:36px}}
+  </style>
  </head>
  <body data-product="coffee">
   <a class="skip-link" href="#shop">
@@ -522,6 +545,87 @@
      <div data-group="drive">
      </div>
     </section>
+    <section id="music-videos" aria-labelledby="music-videos-title">
+     <div class="section-title">
+      <p class="section-kicker">음악으로 만나는 코엔에프</p>
+      <h2 id="music-videos-title">뮤직비디오</h2>
+     </div>
+     <div class="conf-mv-grid">
+       <a class="conf-mv-card" href="./mv-conf-30sec.mp4" data-mv-title="코엔에프 주제곡 · 30초 버전">
+        <div class="conf-mv-art">
+         <img src="./mv-conf-30sec.webp" alt="" width="540" height="948" loading="lazy" decoding="async">
+         <span class="conf-mv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span>
+         <span class="conf-mv-duration" aria-hidden="true">0:33</span>
+        </div>
+        <div class="conf-mv-name"><strong>코엔에프 주제곡</strong><small>30초 버전</small></div>
+       </a>
+       <a class="conf-mv-card" href="./mv-conf-retro.mp4" data-mv-title="코엔에프 주제곡 · 레트로 버전">
+        <div class="conf-mv-art">
+         <img src="./mv-conf-retro.webp" alt="" width="540" height="948" loading="lazy" decoding="async">
+         <span class="conf-mv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span>
+         <span class="conf-mv-duration" aria-hidden="true">0:19</span>
+        </div>
+        <div class="conf-mv-name"><strong>코엔에프 주제곡</strong><small>레트로 버전</small></div>
+       </a>
+       <a class="conf-mv-card" href="./mv-tea-drop.mp4" data-mv-title="티앤드롭 전통차 3종 · 브랜드 뮤직비디오">
+        <div class="conf-mv-art">
+         <img src="./mv-tea-drop.webp" alt="" width="540" height="948" loading="lazy" decoding="async">
+         <span class="conf-mv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span>
+         <span class="conf-mv-duration" aria-hidden="true">0:33</span>
+        </div>
+        <div class="conf-mv-name"><strong>티앤드롭 전통차 3종</strong><small>브랜드 뮤직비디오</small></div>
+       </a>
+       <a class="conf-mv-card" href="./mv-turning-abc.mp4" data-mv-title="터닝뷰티 ABC · 레트로 버전">
+        <div class="conf-mv-art">
+         <img src="./mv-turning-abc.webp" alt="" width="540" height="948" loading="lazy" decoding="async">
+         <span class="conf-mv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span>
+         <span class="conf-mv-duration" aria-hidden="true">0:24</span>
+        </div>
+        <div class="conf-mv-name"><strong>터닝뷰티 ABC</strong><small>레트로 버전</small></div>
+       </a>
+     </div>
+     <dialog class="conf-mv-dialog" aria-labelledby="conf-mv-player-title">
+      <div class="conf-mv-dialog-head">
+       <h3 id="conf-mv-player-title"></h3>
+       <button class="conf-mv-close" type="button" aria-label="뮤직비디오 닫기" autofocus>×</button>
+      </div>
+      <video class="conf-mv-player" controls playsinline preload="none" aria-labelledby="conf-mv-player-title"></video>
+      <a class="conf-mv-direct" href="#">영상 파일로 열기 ↗</a>
+     </dialog>
+    </section>
+    <script>
+    (function () {
+      const section = document.getElementById('music-videos');
+      const dialog = section.querySelector('dialog');
+      const video = section.querySelector('video');
+      const label = document.getElementById('conf-mv-player-title');
+      const direct = section.querySelector('.conf-mv-direct');
+      let opener;
+      if (typeof dialog.showModal !== 'function') return;
+      section.querySelectorAll('[data-mv-title]').forEach(function (card) {
+        card.setAttribute('aria-haspopup', 'dialog');
+        card.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          opener = card;
+          label.textContent = card.dataset.mvTitle;
+          video.poster = card.querySelector('img').getAttribute('src');
+          video.src = direct.href = card.href;
+          dialog.showModal();
+          video.play().catch(function () {});
+        });
+      });
+      section.querySelector('.conf-mv-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('close', function () {
+        if (dialog.open) return;
+        video.pause();
+        video.removeAttribute('src');
+        video.removeAttribute('poster');
+        video.load();
+        if (opener) opener.focus({preventScroll: true});
+      });
+    }());
+    </script>
     <section aria-labelledby="share-title" class="share-section">
      <div>
       <p class="section-kicker">
