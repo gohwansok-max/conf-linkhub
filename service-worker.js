@@ -1,6 +1,6 @@
-const CACHE = 'conf-linkhub-v16';
+const CACHE = 'conf-linkhub-v17';
 const ASSETS = [
-  './', './index.html', './style.css?v=20261207a', './experience.css?v=20261207',
+  './', './index.html', './style.css?v=20261207b', './experience.css?v=20261207',
   './script.js?v=20261207', './experience.js?v=20261207-homecafe', './install.js',
   './data/links.csv', './data/products.json', './assets/qr.svg', './how-guide.png',
   './assets/resource-ad.jpg', './assets/potion-coffee-poster.jpg',
