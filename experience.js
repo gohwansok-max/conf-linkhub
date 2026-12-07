@@ -1,11 +1,31 @@
 /* 제품 경험만 담당한다. 기존 CSV 관리와 방문 알림은 script.js에 유지한다. */
 (function () {
   'use strict';
-  // 기간한정 특가는 재고 소진 시 종료된다. 확정된 행사 종료일이 공지되지 않아,
-  // 판매 가능한 마지막 날(가장 이른 소비기한 2027-02-13) 직전을 안전 종료 시점으로 둔다.
-  var promotionEnd = Date.parse('2027-02-13T00:00:00+09:00');
-  function isPromotionActive(now) { return (now == null ? Date.now() : Number(now)) < promotionEnd; }
-  window.ConfExperience = { isPromotionActive: isPromotionActive, promotionEnd: promotionEnd };
+  // 프로모션 영역은 data-promotion-end(없으면 종료일 미정 → 계속 노출)에 따라 스스로 정리된다.
+  // 제주몬 기간한정 특가는 확정 종료일이 공지되지 않아 판매 가능한 마지막 날(가장 이른
+  // 소비기한 2027-02-13) 직전을 안전 종료 시점으로 두고, index.html에서 지정한다.
+  var promoBlocks = Array.prototype.slice.call(document.querySelectorAll('[data-promotion]')).map(function (el) {
+    var end = el.getAttribute('data-promotion-end');
+    return { el: el, end: end ? Date.parse(end) : null, subtitle: el.getAttribute('data-promo-subtitle') || '' };
+  });
+  function isBlockActive(block, now) {
+    if (block.end == null) return true;
+    return (now == null ? Date.now() : Number(now)) < block.end;
+  }
+  function isPromotionActive(now) {
+    return promoBlocks.some(function (block) { return isBlockActive(block, now); });
+  }
+  function activePromoSubtitle(now) {
+    var found = promoBlocks.filter(function (block) { return isBlockActive(block, now) && block.subtitle; })[0];
+    return found ? found.subtitle : '';
+  }
+  var promotionEnd = promoBlocks.reduce(function (earliest, block) {
+    if (block.end == null) return earliest;
+    return earliest == null ? block.end : Math.min(earliest, block.end);
+  }, null);
+  window.ConfExperience = {
+    isPromotionActive: isPromotionActive, activePromoSubtitle: activePromoSubtitle, promotionEnd: promotionEnd
+  };
 
   var keys = ['coffee', 'ginger', 'jujube'];
   var names = { coffee: '포션커피', ginger: '꿀생강차', jujube: '꿀대추차' };
@@ -171,18 +191,19 @@
   window.addEventListener('resize', updateSteps);
 
   function updatePromotion() {
-    var active = isPromotionActive();
-    var promotion = document.querySelector('[data-promotion]');
-    promotion.hidden = !active;
-    promotion.querySelectorAll('[data-promo-src]').forEach(function (img) {
-      if (active) img.src = img.dataset.promoSrc;
-      else img.removeAttribute('src');
+    promoBlocks.forEach(function (block) {
+      var active = isBlockActive(block);
+      block.el.hidden = !active;
+      block.el.querySelectorAll('[data-promo-src]').forEach(function (img) {
+        if (!active) { img.removeAttribute('src'); return; }
+        if (img.getAttribute('src') !== img.dataset.promoSrc) img.src = img.dataset.promoSrc;
+      });
     });
     var subtitle = document.querySelector('.purchase .ic-smartstore + .txt em');
-    if (subtitle) subtitle.textContent = active ? '기간한정 특가 · 제주몬 10팩 4,900원' : '코엔에프 공식 스마트스토어';
+    if (subtitle) subtitle.textContent = activePromoSubtitle() || '코엔에프 공식 스마트스토어';
   }
   // 탭을 열어 둔 채 종료 시각이 지나도 행사와 안내를 갱신한다.
-  var remaining = promotionEnd - Date.now();
+  var remaining = promotionEnd == null ? -1 : promotionEnd - Date.now();
   if (remaining > 0 && remaining < 2147483647) window.setTimeout(updatePromotion, remaining + 100);
   document.addEventListener('visibilitychange', function () { updatePromotion(); syncPlayback(); });
   // 대량구매 번호는 index.html의 지정 담당자를 유지하며 CSV 목록 순서에 영향받지 않는다.

@@ -28,7 +28,7 @@
   <meta content="yes" name="apple-mobile-web-app-capable"/>
   <meta content="코엔에프" name="apple-mobile-web-app-title"/>
   <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
-  <link href="style.css?v=20261202b" rel="stylesheet"/>
+  <link href="style.css?v=20261207a" rel="stylesheet"/>
   <script>
    /* 설치 프롬프트(beforeinstallprompt)는 페이지 로드 직후 올 수 있어, install.js보다 먼저 이벤트를 확보해 둔다. */
     window.addEventListener("beforeinstallprompt", function (e) {
@@ -41,7 +41,7 @@
       window.dispatchEvent(new Event("conf-installed"));
     });
   </script>
-  <link href="experience.css?v=20261202" rel="stylesheet"/>
+  <link href="experience.css?v=20261207" rel="stylesheet"/>
   <link as="image" href="assets/resource-ad.jpg" rel="preload"/>
   <style>
    #music-videos .conf-mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -213,6 +213,80 @@
     </div>
    </header>
    <div class="content">
+    <section aria-labelledby="homecafe-title" class="promo promo--holiday" data-promo-subtitle="연말 홈카페 프로모션 · 포션커피 60개입 31,900원" data-promotion="" hidden="" id="homecafe">
+     <div class="promo-head">
+      <div class="promo-head-text">
+       <p class="promo-eyebrow">
+        ❄ 12.07 시작 · 연말 홈카페
+       </p>
+       <h2 id="homecafe-title">
+        연말 홈카페는 포션커피로 준비 끝
+       </h2>
+      </div>
+      <span class="promo-deadline">
+       연말 한정
+      </span>
+     </div>
+     <div class="promo-grid">
+      <a class="promo-card" href="https://smartstore.naver.com/confstore/products/13896296596" rel="noopener noreferrer" target="_blank">
+       <div class="promo-media">
+        <img alt="코엔에프 포션커피 60개입 벌크팩(블랙·헤이즐넛·디카페인)" data-promo-src="assets/promo-homecafe-bulk60.jpg" decoding="async" height="750" loading="lazy" width="750"/>
+        <span class="promo-badge">
+         26% 할인
+        </span>
+       </div>
+       <div class="promo-body">
+        <b class="promo-name">
+         벌크 60개 아메리카노 블랙 + 헤이즐넛 + 디카페인
+        </b>
+        <span class="promo-sub">
+         블랙 20 + 헤이즐넛 20 + 디카페인 20 · 무료배송·오늘출발
+        </span>
+        <span class="promo-price">
+         <s>
+          43,200원
+         </s>
+         <strong>
+          31,900원
+         </strong>
+        </span>
+       </div>
+      </a>
+      <a class="promo-card" href="https://smartstore.naver.com/confstore/products/5331968659" rel="noopener noreferrer" target="_blank">
+       <div class="promo-media">
+        <img alt="코엔에프 카페포션 아메리카노 블랙 액상캡슐 포션커피 18ml 30개" data-promo-src="assets/promo-homecafe-black30.jpg" decoding="async" height="750" loading="lazy" width="750"/>
+        <span class="promo-badge">
+         50% 할인
+        </span>
+       </div>
+       <div class="promo-body">
+        <b class="promo-name">
+         코엔에프 카페포션 아메리카노 블랙 18ml, 30개
+        </b>
+        <span class="promo-sub">
+         홈카페 기본 커피 · 물에 붓는 아메리카노
+        </span>
+        <span class="promo-price">
+         <s>
+          32,000원
+         </s>
+         <strong>
+          15,900원
+         </strong>
+        </span>
+       </div>
+      </a>
+     </div>
+     <a class="promo-more" href="https://smartstore.naver.com/confstore/shoppingstory/detail?id=5003183613" rel="noopener noreferrer" target="_blank">
+      홈카페 아이디어 · 연말 홈파티 쇼핑스토리
+      <span aria-hidden="true">
+       ↗
+      </span>
+     </a>
+     <p class="promo-fineprint">
+      2026년 12월 7일부터 진행 중인 연말 홈카페 프로모션입니다. 종료일은 스마트스토어 공지에서 확인해 주세요. 표시 가격·재고·배송 조건은 판매처 기준이며 달라질 수 있습니다.
+     </p>
+    </section>
     <section aria-labelledby="how-title" class="how-section reveal" id="how">
      <div class="section-title">
       <div>
@@ -317,7 +391,7 @@
       </a>
      </div>
     </section>
-    <section aria-labelledby="promo-title" class="promo" data-promotion="" hidden="" id="promotion">
+    <section aria-labelledby="promo-title" class="promo" data-promo-subtitle="기간한정 특가 · 제주몬 230ml 10팩 4,900원" data-promotion="" data-promotion-end="2027-02-13T00:00:00+09:00" hidden="" id="promotion">
      <div class="promo-head">
       <div class="promo-head-text">
        <p class="promo-eyebrow">
@@ -711,9 +785,9 @@
     제품과 공식 구매처는 바로 이용할 수 있습니다. 채널·담당자 전체 목록과 제품 전환 기능은 JavaScript를 켜 주세요.
    </p>
   </noscript>
-  <script src="experience.js?v=20261202-jejumon">
+  <script src="experience.js?v=20261207-homecafe">
   </script>
-  <script src="script.js?v=20261202">
+  <script src="script.js?v=20261207">
   </script>
   <script src="install.js">
   </script>

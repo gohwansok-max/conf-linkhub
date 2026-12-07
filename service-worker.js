@@ -1,10 +1,11 @@
-const CACHE = 'conf-linkhub-v15';
+const CACHE = 'conf-linkhub-v16';
 const ASSETS = [
-  './', './index.html', './style.css?v=20261202b', './experience.css?v=20261202',
-  './script.js?v=20261202', './experience.js?v=20261202-jejumon', './install.js',
+  './', './index.html', './style.css?v=20261207a', './experience.css?v=20261207',
+  './script.js?v=20261207', './experience.js?v=20261207-homecafe', './install.js',
   './data/links.csv', './data/products.json', './assets/qr.svg', './how-guide.png',
   './assets/resource-ad.jpg', './assets/potion-coffee-poster.jpg',
   './assets/potion-ginger-poster.jpg', './assets/potion-jujube-poster.jpg',
+  './assets/promo-homecafe-bulk60.jpg', './assets/promo-homecafe-black30.jpg',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'
 ];
 self.addEventListener('install', event => {

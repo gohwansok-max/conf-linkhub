@@ -104,8 +104,11 @@
     },
     shop: function (d, href) {
       var a = link(href, "card purchase");
-      if (d.icon === "smartstore" && window.ConfExperience && !window.ConfExperience.isPromotionActive()) {
-        d = Object.assign({}, d, { subtitle: "코엔에프 공식 스마트스토어" });
+      // 진행 중인 프로모션 문구를 우선 쓰고, 모두 끝났으면 기본 문구로 돌린다.
+      if (d.icon === "smartstore" && window.ConfExperience) {
+        var exp = window.ConfExperience;
+        var promoSub = exp.isPromotionActive() ? (exp.activePromoSubtitle() || d.subtitle) : "코엔에프 공식 스마트스토어";
+        d = Object.assign({}, d, { subtitle: promoSub });
       }
       a.append(iconBox("purchase-icon", d), textBox(d), el("strong", null, href ? "›" : "준비 중"));
       return a;
